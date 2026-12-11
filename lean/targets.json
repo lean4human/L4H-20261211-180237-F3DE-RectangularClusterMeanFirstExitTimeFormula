@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-180237-F3DE-RectangularClusterMeanFirstExitTimeFormula",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Find a precise expression for the mean first exit time $T(A,B)$ in terms of the two side lengths, valid for every pair of positive integers $A$ and $B$.\n\nThe Lean target gives the following proposed evaluation. For each positive integer $L$, set\n\n$$\\theta_{L,k}=\\frac{\\pi k}{L+1},\\qquad s_{L,k}=\\sum_{x=1}^{L}\\sin(x\\theta_{L,k})\\qquad(1\\le k\\le L).$$\n\nProve the identity\n\n$$T(A,B)=\\frac{4}{AB(A+1)(B+1)}\\sum_{k=1}^{A}\\sum_{\\ell=1}^{B}\\frac{s_{A,k}^{\\,2}s_{B,\\ell}^{\\,2}}{1-\\tfrac12(\\cos\\theta_{A,k}+\\cos\\theta_{B,\\ell})}.$$",
+          "title": "Exact mean first exit time from rectangular lattice clusters",
+          "value": "The identity gives the exact mean first exit time for every rectangular cluster directly from its two side lengths, including rectangles of width one."
+        },
+        "zh": {
+          "statement": "求以两条边长表示的平均首次出界时间 $T(A,B)$ 的精确公式，要求对每一对正整数 $A$ 和 $B$ 都成立。\n\nLean 目标给出如下待证公式。对每个正整数 $L$，定义\n\n$$\\theta_{L,k}=\\frac{\\pi k}{L+1},\\qquad s_{L,k}=\\sum_{x=1}^{L}\\sin(x\\theta_{L,k})\\qquad(1\\le k\\le L).$$\n\n证明\n\n$$T(A,B)=\\frac{4}{AB(A+1)(B+1)}\\sum_{k=1}^{A}\\sum_{\\ell=1}^{B}\\frac{s_{A,k}^{\\,2}s_{B,\\ell}^{\\,2}}{1-\\tfrac12(\\cos\\theta_{A,k}+\\cos\\theta_{B,\\ell})}.$$",
+          "title": "矩形格点簇的精确平均首次出界时间",
+          "value": "这个恒等式直接由两条边长给出任意矩形格点簇的精确平均首次出界时间，包含一条边长为一的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Silvia Rognone",
+          "Vincenzo Nicosia"
+        ],
+        "locator": "Page eleven, Section Four, subsection E, the paragraph beginning with the authors’ report that they could not find a precise analytical expression. The first-exit convention is given by the prose and worked recurrence on page nine in subsection D.",
+        "path": "README.md",
+        "prior_credit": "Rognone and Nicosia identified the missing exact formula and computed rectangular examples. The finite sine-sum evaluation was derived for this submission.",
+        "revision": "5617f7686ecb1a281360de5315da0e59a7d5b864",
+        "sha256": "8053adaadbcad359bc0bcd56de9daa58a85f6f946460d51d853764ecdf38ebc7"
+      },
+      "state": "preparing",
+      "target_digest": "f922db2f6b0c83df5581de250c6f5c3399ad14db26a0209629e4302183ae8f69"
+    }
+  }
 }
