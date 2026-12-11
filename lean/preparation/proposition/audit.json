@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A side length of one and equal side lengths satisfy both inequalities. A zero side length is outside the assertion.",
+      "clause": "rectangular-evaluation",
+      "conclusion": "The conclusion is an equality for the specified evaluation at every allowed pair. It gives a function of the two lengths directly.",
+      "definitions": "The mean on the left is evaluated on the rectangle for the displayed pair of lengths, and the formula on the right depends only on that pair.",
+      "dependencies": "The final equality applies the local rectangle, mean exit and formula definitions. The target imports Mathlib for the underlying operations.",
+      "hypotheses": "The two strict inequalities encode the positive sides in the manuscript. Every such pair is admitted independently of size or aspect ratio.",
+      "nonvacuity": "The pair of unit lengths is a concrete instance of the quantified statement and determines a nonempty one-site rectangle.",
+      "quantifiers": "The two natural side lengths are universally quantified and each must be positive. This expresses every positive integer pair in the manuscript.",
+      "scope_and_credit": "The request to find an exact analytic expression comes from Rognone and Nicosia, subsection E on page eleven. This formalization specifies a candidate expression.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a unit side the corresponding coordinate is always zero. For equal sides this product is the square of that length.",
+      "clause": "rectangle",
+      "conclusion": "The finite set used in the mean is exactly the Cartesian product in the manuscript, with its lower left corner at the origin.",
+      "definitions": "The product of the two zero-based natural ranges is mapped by the injective coordinate casts into integer pairs and contains exactly the sites shown.",
+      "dependencies": "Lean uses finite ranges, their Cartesian product and the image under the casts of both coordinates to integers.",
+      "hypotheses": "The final quantifiers require both sides to be positive. The geometry is a full rectangle in the ambient integer square lattice.",
+      "nonvacuity": "The origin belongs to the product for all admitted lengths. Both coordinate casts preserve the cardinality of the product.",
+      "quantifiers": "For each positive side pair, both coordinates range independently over the indicated initial intervals.",
+      "scope_and_credit": "Page two supplies the square lattice and cluster geometry. Page eleven and Figure Six use rectangles with the product of the side lengths many sites.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty prefix leaves the walk at its start. At a boundary site the same direction set includes steps that immediately leave the rectangle.",
+      "clause": "uniform-walk",
+      "conclusion": "Positions in the formal word model are those of the simple uniform nearest-neighbour walk used to define the exit time.",
+      "definitions": "The four values select unit steps along the two coordinate axes, and the position after a given number of steps is the start plus the corresponding prefix sum.",
+      "dependencies": "The step and position definitions use the four-element direction type, integer-pair addition and a finite sum. The probability normalization is in exitProb.",
+      "hypotheses": "Choices are made among the four ambient neighbours even at a rectangle edge or corner. Each direction has probability one quarter.",
+      "nonvacuity": "For every natural word length there are four to that power many direction words and the uniform weighting gives total probability one.",
+      "quantifiers": "The same four equiprobable directions apply at each elapsed step for each starting site. Each finite word records a sequence of such choices.",
+      "scope_and_credit": "The lattice neighbours are those on page two. The worked recurrence on page nine explicitly uses one quarter for each allowed lattice step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a starting site in the rectangle, the event at zero is empty. A one-step exit is allowed at any site with an outside neighbour.",
+      "clause": "first-exit",
+      "conclusion": "The filtered count divided by four to the word length is precisely the probability that the first exit takes place at that step count.",
+      "definitions": "The infimum defining the stopping time corresponds to the condition that all earlier positions lie in the cluster and the position at the stated count lies outside.",
+      "dependencies": "The event uses the prefix position function and membership in the rectangle finset, and real division turns the word count into a probability.",
+      "hypotheses": "The start is taken inside the rectangle when averaging. Every word of the given length carries the same probability from the four choices per step.",
+      "nonvacuity": "In the unit rectangle all four one-step words leave from the unique site and satisfy the earlier-position test.",
+      "quantifiers": "The distribution ranges over all natural step counts for every starting point. At count n it checks every earlier index and then the final index.",
+      "scope_and_credit": "The first-arrival-at-any-outside-site prose and worked recurrence on page nine specify the stopping event. The displayed Equation Four writes a different average of point-to-point hitting times.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero contributes no term to the expectation. The uniform average of the one-site rectangle is its single expectation, which is one step.",
+      "clause": "uniform-mean",
+      "conclusion": "The normalized average is exactly the quantity denoted by the mean first exit time in the manuscript and in the rectangular question.",
+      "definitions": "The real infinite sum of the step count times its probability is the expected exit time from one site. Dividing the sum of those expectations by the number of sites gives the uniform mean.",
+      "dependencies": "The mean uses the local exit probability, Mathlib real infinite sums for the expectation, and the finite sum and cardinality of the rectangle.",
+      "hypotheses": "The positive side hypotheses guarantee that the number of starting sites is the positive product of the two lengths. The underlying probabilities come from the uniform walk.",
+      "nonvacuity": "The exit time has a geometric tail bound. In any block of steps of length equal to the first side, a word of all rightward steps has fixed positive probability and ensures exit.",
+      "quantifiers": "Every in-rectangle starting site contributes and every natural exit count is included in its expectation series.",
+      "scope_and_credit": "The worked example on page nine averages the four start-specific expectations equally and gives the first-exit quantity used in subsection E.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A side of length one has exactly one mode and one sine term. The largest shifted index is the length, so each used angle is strictly between zero and pi.",
+      "clause": "sine-modes",
+      "conclusion": "The angle and sine sum in the target evaluate exactly the two mode quantities specified in the displayed definition.",
+      "definitions": "The mode angle is pi times the shifted mode index divided by the length plus one. The sum evaluates the sine at each shifted position times that angle.",
+      "dependencies": "The definitions use real pi and sine, natural ranges, casts and finite sums. The shift acts on the positions and on the mode indices.",
+      "hypotheses": "The two side lengths are positive, so the angle denominator is positive and every used shifted mode index lies between one and its side length.",
+      "nonvacuity": "Every admitted length supplies a nonempty range of modes, and the angle and sine values are defined over the reals for all those modes.",
+      "quantifiers": "For a positive length, modes and sine-sum positions both run from one to that length in the manuscript. Lean ranges start at zero and add one at each use.",
+      "scope_and_credit": "The sine modes belong to the proposed evaluation in the frozen manuscript. The preprint supplies the rectangular quantity and records the analytic question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula contains one term in the sum for a side of length one and applies without change to equal sides. There is no zero denominator at any allowed pair.",
+      "clause": "explicit-equality",
+      "conclusion": "The target asserts the displayed real equality between the uniform mean and the explicit double sum, in the affirmative direction.",
+      "definitions": "Each summand divides the product of the two squared sine sums by one minus half the sum of the two corresponding cosines. The outer factor is four divided by the product of both lengths and both increased lengths.",
+      "dependencies": "The formula uses the two local sine-sum definitions, the corresponding local angles and Mathlib real cosine and arithmetic.",
+      "hypotheses": "Positivity makes the prefactor well defined. Every angle in an included mode is strictly between zero and pi, so the cosine average is strictly below one.",
+      "nonvacuity": "At the unit rectangle both mode angles are pi over two and both sine sums are one. The explicit value is one, as is the first exit time at the unique site.",
+      "quantifiers": "Both positive side lengths are arbitrary. The nested sums run over every mode of the first side and every mode of the second side.",
+      "scope_and_credit": "The manuscript presents the identity as a candidate answering the exact evaluation question of Rognone and Nicosia. The fixed team result concerns square maximality for general clusters.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "6a8d5d0b097326d7499ae627d83e6430a51b0deb1ad31ce8935c3bf74618f31e",
+  "repository": "lean4human/L4H-20261211-180237-F3DE-RectangularClusterMeanFirstExitTimeFormula",
+  "reviewer_operation": "site-review-M675pzENTUNLx4jJh9EqexW8AC-kEUtFe4buVay-qRI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The authors explicitly record the missing exact rectangular evaluation on page eleven of the first preprint. The frozen text preserves every positive side pair and identifies the finite sine expression as its proposed answer. Page two fixes the square lattice. On page nine the prose specifies first arrival anywhere outside the cluster and the worked recurrence agrees with that rule, while the displayed Equation Four uses a distinct average of point-to-point hitting times. The audit follows the prose and recurrence and accounts for the rectangle, four equiprobable steps, first-exit distribution, expectation over exit counts, uniform mean over starts, shifted mode indices and exact identity. The published square maximality problem has a different conclusion and ranges over general connected clusters.",
+  "source_digest": "8053adaadbcad359bc0bcd56de9daa58a85f6f946460d51d853764ecdf38ebc7",
+  "target_id": "proposition"
+}
