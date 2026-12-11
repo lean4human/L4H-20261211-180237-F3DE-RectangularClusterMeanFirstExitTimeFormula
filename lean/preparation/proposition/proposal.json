@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Find a precise expression for the mean first exit time $T(A,B)$ in terms of the two side lengths, valid for every pair of positive integers $A$ and $B$.",
+      "id": "rectangular-evaluation",
+      "lean_fragment": "  exact ∀ a b : ℕ, 0 < a → 0 < b → meanExit (rectangle a b) = formula a b",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A,B\\in\\mathbb Z_{>0}$ and let $R_{A,B}=\\{0,\\ldots,A-1\\}\\times\\{0,\\ldots,B-1\\}\\subset\\mathbb Z^2$.",
+      "id": "rectangle",
+      "lean_fragment": "  let rectangle (a b : ℕ) : Finset (ℤ × ℤ) :=\n    ((Finset.range a).product (Finset.range b)).image\n      (fun p => ((p.1 : ℤ), (p.2 : ℤ)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each step the walk $(X_t)_{t\\ge 0}$ chooses uniformly among the four nearest neighbours of its current lattice point.",
+      "id": "uniform-walk",
+      "lean_fragment": "  let step (direction : Fin 4) : ℤ × ℤ :=\n    if direction = 0 then (1, 0)\n    else if direction = 1 then (-1, 0)\n    else if direction = 2 then (0, 1)\n    else (0, -1)\n  let position (start : ℤ × ℤ) (n : ℕ) (word : Fin n → Fin 4) (j : ℕ) : ℤ × ℤ :=\n    start + ((Finset.univ : Finset (Fin n)).filter (fun i => i.val < j)).sum\n      (fun i => step (word i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\tau_{A,B}=\\inf\\{t\\in\\mathbb Z_{\\ge 0}:X_t\\notin R_{A,B}\\},",
+      "id": "first-exit",
+      "lean_fragment": "  let exitProb (cluster : Finset (ℤ × ℤ)) (start : ℤ × ℤ) (n : ℕ) : ℝ :=\n    (((Finset.univ : Finset (Fin n → Fin 4)).filter (fun word =>\n      (∀ j : Fin n, position start n word j.val ∈ cluster) ∧\n        position start n word n ∉ cluster)).card : ℝ) / (4 : ℝ) ^ n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "T(A,B)=\\frac{1}{AB}\\sum_{p\\in R_{A,B}}\\mathbb E_p[\\tau_{A,B}],$$\n\nwhere $\\mathbb E_p$ denotes expectation for the walk started at $p$.",
+      "id": "uniform-mean",
+      "lean_fragment": "  let meanExit (cluster : Finset (ℤ × ℤ)) : ℝ :=\n    (cluster.sum (fun start => tsum (fun n : ℕ => (n : ℝ) * exitProb cluster start n))) /\n      (cluster.card : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Lean target gives the following proposed evaluation. For each positive integer $L$, set\n\n$$\\theta_{L,k}=\\frac{\\pi k}{L+1},\\qquad s_{L,k}=\\sum_{x=1}^{L}\\sin(x\\theta_{L,k})\\qquad(1\\le k\\le L).$$",
+      "id": "sine-modes",
+      "lean_fragment": "  let angle (length index : ℕ) : ℝ :=\n    Real.pi * ((index : ℝ) + 1) / ((length : ℝ) + 1)\n  let sineSum (length index : ℕ) : ℝ :=\n    (Finset.range length).sum (fun x => Real.sin (((x : ℝ) + 1) * angle length index))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove the identity\n\n$$T(A,B)=\\frac{4}{AB(A+1)(B+1)}\\sum_{k=1}^{A}\\sum_{\\ell=1}^{B}\\frac{s_{A,k}^{\\,2}s_{B,\\ell}^{\\,2}}{1-\\tfrac12(\\cos\\theta_{A,k}+\\cos\\theta_{B,\\ell})}.$$",
+      "id": "explicit-equality",
+      "lean_fragment": "  let formula (a b : ℕ) : ℝ :=\n    (4 / ((a : ℝ) * (b : ℝ) * ((a : ℝ) + 1) * ((b : ℝ) + 1))) *\n      ((Finset.range a).sum (fun k =>\n        (Finset.range b).sum (fun l =>\n          (sineSum a k ^ 2 * sineSum b l ^ 2) /\n            (1 - (Real.cos (angle a k) + Real.cos (angle b l)) / 2))))\n  exact ∀ a b : ℕ, 0 < a → 0 < b → meanExit (rectangle a b) = formula a b",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5617f7686ecb1a281360de5315da0e59a7d5b864",
+  "reading": {
+    "en": {
+      "contribution": "The formal target asks for an exact finite sum built from the sine modes of the two sides. Its domain includes all positive integer lengths, and its left side averages the first exit time uniformly over the starting sites.",
+      "credit": "Silvia Rognone and Vincenzo Nicosia identified the rectangular evaluation question and gave numerical comparisons in their 2023 preprint. The finite sine sum is the candidate evaluation supplied with this formalization.",
+      "motivation": "The preprint used numerical results to study how the shape of a rectangular cluster affects the mean time for a lattice walk to leave it. The authors explicitly identified an exact expression in the two side lengths as an outstanding question.",
+      "statement": "Find a precise expression for the mean first exit time $T(A,B)$ in terms of the two side lengths, valid for every pair of positive integers $A$ and $B$.\n\nThe Lean target gives the following proposed evaluation. For each positive integer $L$, set\n\n$$\\theta_{L,k}=\\frac{\\pi k}{L+1},\\qquad s_{L,k}=\\sum_{x=1}^{L}\\sin(x\\theta_{L,k})\\qquad(1\\le k\\le L).$$\n\nProve the identity\n\n$$T(A,B)=\\frac{4}{AB(A+1)(B+1)}\\sum_{k=1}^{A}\\sum_{\\ell=1}^{B}\\frac{s_{A,k}^{\\,2}s_{B,\\ell}^{\\,2}}{1-\\tfrac12(\\cos\\theta_{A,k}+\\cos\\theta_{B,\\ell})}.$$",
+      "title": "Exact mean first exit time from rectangular lattice clusters"
+    },
+    "zh": {
+      "contribution": "形式化目标要求证明由两条边的一维正弦模态组成的精确有限和。等式左边是对簇内所有起点等权平均的首次出界时间，覆盖任意正整数边长。",
+      "credit": "Silvia Rognone 与 Vincenzo Nicosia 在二〇二三年预印本中记载了这个矩形求值问题，并给出数值比较。本次形式化给出了待证的正弦有限和。",
+      "motivation": "论文用数值结果研究矩形簇的形状怎样影响格点游走的平均出界时间。作者明确指出，仍需给出一个只依赖两条边长的精确解析式。",
+      "statement": "求以两条边长表示的平均首次出界时间 $T(A,B)$ 的精确公式，要求对每一对正整数 $A$ 和 $B$ 都成立。\n\nLean 目标给出如下待证公式。对每个正整数 $L$，定义\n\n$$\\theta_{L,k}=\\frac{\\pi k}{L+1},\\qquad s_{L,k}=\\sum_{x=1}^{L}\\sin(x\\theta_{L,k})\\qquad(1\\le k\\le L).$$\n\n证明\n\n$$T(A,B)=\\frac{4}{AB(A+1)(B+1)}\\sum_{k=1}^{A}\\sum_{\\ell=1}^{B}\\frac{s_{A,k}^{\\,2}s_{B,\\ell}^{\\,2}}{1-\\tfrac12(\\cos\\theta_{A,k}+\\cos\\theta_{B,\\ell})}.$$",
+      "title": "矩形格点簇的精确平均首次出界时间"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-180237-F3DE-RectangularClusterMeanFirstExitTimeFormula",
+  "review_scope": {
+    "boundary_cases": "The target allows sides of length one and squares, with no ordering of the sides. It excludes empty rectangles through the positivity hypotheses. For an interior start the event of exit at time zero is empty.",
+    "correspondence": {
+      "conclusion": "For each allowed rectangle the uniformly averaged expected first exit time equals the displayed finite double sine sum, with real division and the stated cosine denominator.",
+      "correspondence": "The paper defines the quantity and asks for its evaluation. The frozen manuscript explicitly identifies the sine sum as the proposed evaluation and the Lean target states its equality with that quantity.",
+      "definitions": "The square lattice and its four coordinate neighbours are given on page two. The stopping rule follows the prose and the worked recurrence on page nine, and the mean weights all starting sites equally.",
+      "hypotheses": "Each side length is a positive natural number. The sites form the full rectangular product in the integer square lattice, and each of the four ambient steps has equal probability.",
+      "reviewer": "site-review-M675pzENTUNLx4jJh9EqexW8AC-kEUtFe4buVay-qRI",
+      "scope": "The obligation is the exact evaluation for every rectangle. Comparisons of differently shaped clusters of the same size and the four-cycle boundary conjecture are separate statements in the paper.",
+      "source_statement": "Page eleven of the first preprint, Section Four, subsection E, explicitly records the missing analytical expression for the mean first exit time as a function of the two rectangular side lengths."
+    },
+    "dependencies": "The target uses Mathlib finite sums, the real infinite sum for the expectation, and real trigonometric functions. All walk definitions are local, and the frozen proposition has no dependency on the separate extremality refutation.",
+    "domains": "The site coordinates and step increments are integer pairs. Side lengths and exit times are natural numbers, each direction is one of four values, and normalized averages and trigonometric quantities are real.",
+    "nonvacuity": "Every positive pair determines a rectangle with exactly the product of the two lengths many sites. Consecutive steps in one horizontal direction give a uniform positive probability of exiting within the first side length, so the expectation is finite.",
+    "preparer": "site-publication-5617f7686ecb1a281360de5315da0e59a7d5b864",
+    "reviewer": "site-review-M675pzENTUNLx4jJh9EqexW8AC-kEUtFe4buVay-qRI",
+    "source_sha256": "8053adaadbcad359bc0bcd56de9daa58a85f6f946460d51d853764ecdf38ebc7",
+    "target_digest": "f922db2f6b0c83df5581de250c6f5c3399ad14db26a0209629e4302183ae8f69"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Silvia Rognone",
+      "Vincenzo Nicosia"
+    ],
+    "locator": "Page eleven, Section Four, subsection E, the paragraph beginning with the authors’ report that they could not find a precise analytical expression. The first-exit convention is given by the prose and worked recurrence on page nine in subsection D.",
+    "path": "README.md",
+    "prior_credit": "Rognone and Nicosia identified the missing exact formula and computed rectangular examples. The finite sine-sum evaluation was derived for this submission.",
+    "revision": "5617f7686ecb1a281360de5315da0e59a7d5b864",
+    "sha256": "8053adaadbcad359bc0bcd56de9daa58a85f6f946460d51d853764ecdf38ebc7"
+  },
+  "source_digest": "8053adaadbcad359bc0bcd56de9daa58a85f6f946460d51d853764ecdf38ebc7",
+  "sources": {
+    "README.md": {
+      "sha256": "8053adaadbcad359bc0bcd56de9daa58a85f6f946460d51d853764ecdf38ebc7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := by\n  classical\n  let step (direction : Fin 4) : ℤ × ℤ :=\n    if direction = 0 then (1, 0)\n    else if direction = 1 then (-1, 0)\n    else if direction = 2 then (0, 1)\n    else (0, -1)\n  let position (start : ℤ × ℤ) (n : ℕ) (word : Fin n → Fin 4) (j : ℕ) : ℤ × ℤ :=\n    start + ((Finset.univ : Finset (Fin n)).filter (fun i => i.val < j)).sum\n      (fun i => step (word i))\n  let rectangle (a b : ℕ) : Finset (ℤ × ℤ) :=\n    ((Finset.range a).product (Finset.range b)).image\n      (fun p => ((p.1 : ℤ), (p.2 : ℤ)))\n  let exitProb (cluster : Finset (ℤ × ℤ)) (start : ℤ × ℤ) (n : ℕ) : ℝ :=\n    (((Finset.univ : Finset (Fin n → Fin 4)).filter (fun word =>\n      (∀ j : Fin n, position start n word j.val ∈ cluster) ∧\n        position start n word n ∉ cluster)).card : ℝ) / (4 : ℝ) ^ n\n  let meanExit (cluster : Finset (ℤ × ℤ)) : ℝ :=\n    (cluster.sum (fun start => tsum (fun n : ℕ => (n : ℝ) * exitProb cluster start n))) /\n      (cluster.card : ℝ)\n  let angle (length index : ℕ) : ℝ :=\n    Real.pi * ((index : ℝ) + 1) / ((length : ℝ) + 1)\n  let sineSum (length index : ℕ) : ℝ :=\n    (Finset.range length).sum (fun x => Real.sin (((x : ℝ) + 1) * angle length index))\n  let formula (a b : ℕ) : ℝ :=\n    (4 / ((a : ℝ) * (b : ℝ) * ((a : ℝ) + 1) * ((b : ℝ) + 1))) *\n      ((Finset.range a).sum (fun k =>\n        (Finset.range b).sum (fun l =>\n          (sineSum a k ^ 2 * sineSum b l ^ 2) /\n            (1 - (Real.cos (angle a k) + Real.cos (angle b l)) / 2))))\n  exact ∀ a b : ℕ, 0 < a → 0 < b → meanExit (rectangle a b) = formula a b\n",
+    "state": "preparing",
+    "target_digest": "f922db2f6b0c83df5581de250c6f5c3399ad14db26a0209629e4302183ae8f69"
+  },
+  "target_id": "proposition"
+}
