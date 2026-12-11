@@ -24,6 +24,30 @@
           "value": "这个恒等式直接由两条边长给出任意矩形格点簇的精确平均首次出界时间，包含一条边长为一的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "The target allows sides of length one and squares, with no ordering of the sides. It excludes empty rectangles through the positivity hypotheses. For an interior start the event of exit at time zero is empty.",
+        "correspondence": {
+          "conclusion": "For each allowed rectangle the uniformly averaged expected first exit time equals the displayed finite double sine sum, with real division and the stated cosine denominator.",
+          "correspondence": "The paper defines the quantity and asks for its evaluation. The frozen manuscript explicitly identifies the sine sum as the proposed evaluation and the Lean target states its equality with that quantity.",
+          "definitions": "The square lattice and its four coordinate neighbours are given on page two. The stopping rule follows the prose and the worked recurrence on page nine, and the mean weights all starting sites equally.",
+          "hypotheses": "Each side length is a positive natural number. The sites form the full rectangular product in the integer square lattice, and each of the four ambient steps has equal probability.",
+          "reviewer": "site-review-M675pzENTUNLx4jJh9EqexW8AC-kEUtFe4buVay-qRI",
+          "scope": "The obligation is the exact evaluation for every rectangle. Comparisons of differently shaped clusters of the same size and the four-cycle boundary conjecture are separate statements in the paper.",
+          "source_statement": "Page eleven of the first preprint, Section Four, subsection E, explicitly records the missing analytical expression for the mean first exit time as a function of the two rectangular side lengths."
+        },
+        "dependencies": "The target uses Mathlib finite sums, the real infinite sum for the expectation, and real trigonometric functions. All walk definitions are local, and the frozen proposition has no dependency on the separate extremality refutation.",
+        "domains": "The site coordinates and step increments are integer pairs. Side lengths and exit times are natural numbers, each direction is one of four values, and normalized averages and trigonometric quantities are real.",
+        "evidence": {
+          "audit_sha256": "5375718acb55e69501adc3294e85154c3417836f58bf630eb847ddff4e21b496",
+          "owner_pull_request": 1,
+          "proposal_sha256": "6a8d5d0b097326d7499ae627d83e6430a51b0deb1ad31ce8935c3bf74618f31e"
+        },
+        "nonvacuity": "Every positive pair determines a rectangle with exactly the product of the two lengths many sites. Consecutive steps in one horizontal direction give a uniform positive probability of exiting within the first side length, so the expectation is finite.",
+        "preparer": "site-publication-5617f7686ecb1a281360de5315da0e59a7d5b864",
+        "reviewer": "site-review-M675pzENTUNLx4jJh9EqexW8AC-kEUtFe4buVay-qRI",
+        "source_sha256": "8053adaadbcad359bc0bcd56de9daa58a85f6f946460d51d853764ecdf38ebc7",
+        "target_digest": "f922db2f6b0c83df5581de250c6f5c3399ad14db26a0209629e4302183ae8f69"
+      },
       "source": {
         "authors": [
           "Silvia Rognone",
@@ -35,7 +59,7 @@
         "revision": "5617f7686ecb1a281360de5315da0e59a7d5b864",
         "sha256": "8053adaadbcad359bc0bcd56de9daa58a85f6f946460d51d853764ecdf38ebc7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f922db2f6b0c83df5581de250c6f5c3399ad14db26a0209629e4302183ae8f69"
     }
   }
